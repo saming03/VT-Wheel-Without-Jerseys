@@ -350,6 +350,11 @@
             const startTime = Date.now();
             const startAngle = currentAngle;
 
+            console.log(`\n=== Spin ${spinCount} ===`);
+            console.log(`Target: ${currentSegments[chosenIndex].label} (index ${chosenIndex})`);
+            console.log(`Segment at: ${cumulative}-${cumulative + currentSegments[chosenIndex].size} degrees`);
+            console.log(`Starting from angle: ${startAngle}, going to: ${finalAngle}`);
+
             function animate() {
                 const elapsed = Date.now() - startTime;
                 const progress = Math.min(elapsed / duration, 1);
@@ -370,18 +375,26 @@
                     const wheelAngle = currentAngle % 360;
                     const segmentAtPointer = (270 - wheelAngle + 360) % 360;
 
+                    console.log(`Final wheel angle: ${wheelAngle}`);
+                    console.log(`Segment at pointer (270°): ${segmentAtPointer}`);
+
                     let cumulativeAngle = 0;
                     let resultIndex = 0;
                     for (let i = 0; i < currentSegments.length; i++) {
                         const segmentEnd = cumulativeAngle + currentSegments[i].size;
+                        console.log(`  Checking index ${i} (${currentSegments[i].label}): ${cumulativeAngle}-${segmentEnd}`);
                         if (cumulativeAngle <= segmentAtPointer && segmentAtPointer < segmentEnd) {
                             resultIndex = i;
+                            console.log(`  ^ MATCH!`);
                             break;
                         }
                         cumulativeAngle = segmentEnd;
                     }
 
                     const result = currentSegments[resultIndex].label;
+                    console.log(`Result: ${result} (index ${resultIndex})`);
+                    console.log(`Expected: ${currentSegments[chosenIndex].label}`);
+                    console.log(result === currentSegments[chosenIndex].label ? '✓ SUCCESS' : '✗ MISMATCH');
 
                     document.getElementById('result').textContent = `You Won: ${result}!`;
 
